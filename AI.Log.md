@@ -8,3 +8,7 @@
 - Used: headings and list formatting, corrected the users line.
 - Prompt: Help me write the users and elections tables.
 - Used: the users table and the elections table structure.
+## 2026-12-26 - Claude
+- Prompt: Help me write and test the database tables.
+- Used: the table templates for users, elections, candidates and ballots, and the test commands.
+- My own changes: I filled in the column types and referenced tables, added the missing columns and foreign keys to ballots, put the tables into schema.sql, and ran the tests.

@@ -11,3 +11,21 @@ CREATE TABLE elections (
     user_id INTEGER NOT NULL,
     FOREIGN KEY (user_id) REFERENCES users(id)
 );
+
+CREATE TABLE candidates (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    election_id INTEGER NOT NULL,
+    FOREIGN KEY (election_id) REFERENCES elections(id)
+);
+
+CREATE TABLE ballots (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    election_id INTEGER NOT NULL,
+    candidate_id INTEGER NOT NULL,
+    preference INTEGER NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (election_id) REFERENCES elections(id),
+    FOREIGN KEY (candidate_id) REFERENCES candidates(id)
+);  
