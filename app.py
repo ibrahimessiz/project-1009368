@@ -184,5 +184,25 @@ def vote(election_id):
 
     rows = db.execute("SELECT id, name FROM candidates WHERE election_id = ?",
                       (election_id,)).fetchall()
+
+    if request.method == "POST":
+        ranks = []
+        for candidate in rows:
+            rank = request.form.get(f"rank_{candidate[0]}")
+            ranks.append(rank)
+
+        # every candidate needs a different rank
+        if len(set(ranks)) != len(ranks):
+            db.close()
+            return "Each rank must be different", 400
+
+        for candidate in rows:
+            rank = request.form.get(f"rank_{candidate[0]}")
+            db.execute("INSERT INTO ballots (user_id, election_id, candidate_id, preference) VALUES (?, ?, ?, ?)",
+                       (session["user_id"], election_id, candidate[0], rank))
+        db.commit()
+        db.close()
+        return redirect("/elections")
+
     db.close()
     return render_template("vote.html", election=election, candidates=rows)
