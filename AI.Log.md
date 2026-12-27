@@ -12,3 +12,9 @@
 - Prompt: Help me write and test the database tables.
 - Used: the table templates for users, elections, candidates and ballots, and the test commands.
 - My own changes: I filled in the column types and referenced tables, added the missing columns and foreign keys to ballots, put the tables into schema.sql, and ran the tests.
+
+
+## 2026-12-27 - Claude
+- Prompt: Help me build the register page and run it.
+- Used: layout.html, most of the register form, the /register route, and help with the flask run error.
+- My own changes: I wrote the confirmation field and put the code into my files.
