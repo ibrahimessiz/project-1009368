@@ -18,3 +18,7 @@
 - Prompt: Help me build the register page and run it.
 - Used: layout.html, most of the register form, the /register route, and help with the flask run error.
 - My own changes: I wrote the confirmation field and put the code into my files.
+
+- Prompt: Help me save registered users to the database and fix errors in my code.
+- Used: the register route template, the database insert lines, indentation and validation fixes.
+- My own changes: I wrote the password and confirmation lines and tested the page.
