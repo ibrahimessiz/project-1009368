@@ -78,8 +78,6 @@ def logout():
     return redirect("/")
 
 
-
-
 @app.route("/elections/new", methods=["GET", "POST"])
 @login_required
 def new_election():
@@ -105,3 +103,45 @@ def elections():
     rows = db.execute("SELECT id, title, status FROM elections").fetchall()
     db.close()
     return render_template("elections.html", elections=rows)
+
+
+@app.route("/elections/<int:election_id>/edit", methods=["GET", "POST"])
+@login_required
+def edit_election(election_id):
+    db = get_db()
+    election = db.execute("SELECT id, title FROM elections WHERE id = ? AND user_id = ?",
+                          (election_id, session["user_id"])).fetchone()
+    if election is None:
+        db.close()
+        return "Election not found", 404
+
+    if request.method == "POST":
+        title = request.form["title"]
+        if is_empty(title):
+            db.close()
+            return "Missing election title", 400
+        db.execute("UPDATE elections SET title = ? WHERE id = ?", (title, election_id))
+        db.commit()
+        db.close()
+        return redirect("/elections")
+
+    db.close()
+    return render_template("edit_election.html", election=election)
+
+
+@app.route("/elections/<int:election_id>/delete", methods=["POST"])
+@login_required
+def delete_election(election_id):
+    db = get_db()
+    election = db.execute("SELECT id FROM elections WHERE id = ? AND user_id = ?",
+                          (election_id, session["user_id"])).fetchone()
+    if election is None:
+        db.close()
+        return "Election not found", 404
+
+    db.execute("DELETE FROM ballots WHERE election_id = ?", (election_id,))
+    db.execute("DELETE FROM candidates WHERE election_id = ?", (election_id,))
+    db.execute("DELETE FROM elections WHERE id = ?", (election_id,))
+    db.commit()
+    db.close()
+    return redirect("/elections")

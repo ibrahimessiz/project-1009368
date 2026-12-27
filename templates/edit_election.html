@@ -1,0 +1,9 @@
+{% extends "layout.html" %}
+
+{% block main %}
+<h1>Edit Election</h1>
+<form action="/elections/{{ election[0] }}/edit" method="post">
+    <input type="text" name="title" value="{{ election[1] }}" required>
+    <button type="submit">Save</button>
+</form>
+{% endblock %}

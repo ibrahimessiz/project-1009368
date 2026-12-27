@@ -38,3 +38,8 @@
 - Prompt: Help me create and list elections, fix errors and add run instructions.
 - Used: the database creation code, the two election routes, elections.html, the fixes and the README run section.
 - My own changes: I added the code to my files and tested the pages.
+
+## 2026-12-27 - Claude
+- Prompt: Help me add edit and delete for elections.
+- Used: the edit and delete routes, edit_election.html and elections.html.
+- My own changes: I filled in the column and table names, added the code to my files and tested edit and delete.

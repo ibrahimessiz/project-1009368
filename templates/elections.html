@@ -4,7 +4,13 @@
 <h1>Elections</h1>
 <ul>
     {% for election in elections %}
-        <li>{{ election[1] }} ({{ election[2] }})</li>
+        <li> 
+            {{ election[1] }} ({{ election[2] }})
+             <a href="/elections/{{ election[0] }}/edit">Edit</a>
+             <form action="/elections/{{ election[0] }}/delete" method="post">
+                <button type="submit">Delete</button>
+             </form> 
+        </li>
     {% endfor %}
 </ul>
 {% endblock %}
