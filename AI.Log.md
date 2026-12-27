@@ -30,3 +30,7 @@
 - Prompt: Help me build login and logout.
 - Used: the login and logout code and the fix for the duplicated route.
 - My own changes: I wrote login.html by adapting register.html, filled in the password, user id and template lines, and tested login and logout.
+
+- My own work: I completed the get_db, is_empty, and passwords_match functions, updated the app.py file, and tested the login/logout processes.
+- Request: Help me create the helpers.py file.
+- Codes used in the answer: login_required, function skeletons, and help in the app.py code.

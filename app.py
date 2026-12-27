@@ -4,6 +4,8 @@ import sqlite3
 from flask import Flask, render_template, request, redirect, session
 from werkzeug.security import generate_password_hash, check_password_hash
 
+from helpers import get_db, is_empty, passwords_match
+
 app = Flask(__name__)
 app.secret_key = secrets.token_hex(16)
 
@@ -20,14 +22,14 @@ def register():
         password = request.form["password"]
         confirmation = request.form["confirmation"]
 
-        if not username or not password:
+        if is_empty(username) or is_empty(password):
             return "Missing username or password", 400
 
-        if password != confirmation:
+        if not passwords_match(password, confirmation):
             return "Passwords do not match", 400
 
         hashed_password = generate_password_hash(password)
-        db = sqlite3.connect("elections.db")
+        db = get_db()
         try:
             db.execute("INSERT INTO users (username, hash) VALUES (?, ?)",
                        (username, hashed_password))
@@ -48,7 +50,7 @@ def login():
         username = request.form["username"]
         password = request.form["password"]
 
-        db = sqlite3.connect("elections.db")
+        db = get_db()
         user = db.execute("SELECT id, hash FROM users WHERE username = ?",
                           (username,)).fetchone()
         db.close()
