@@ -145,3 +145,28 @@ def delete_election(election_id):
     db.commit()
     db.close()
     return redirect("/elections")
+
+
+@app.route("/elections/<int:election_id>/candidates", methods=["GET", "POST"])
+@login_required
+def candidates(election_id):
+    db = get_db()
+    election = db.execute("SELECT id, title FROM elections WHERE id = ? AND user_id = ?",
+                          (election_id, session["user_id"])).fetchone()
+    if election is None:
+        db.close()
+        return "Election not found", 404
+
+    if request.method == "POST":
+        name = request.form["name"]
+        if is_empty(name):
+            db.close()
+            return "Missing candidate name", 400
+        db.execute("INSERT INTO candidates (name, election_id) VALUES (?, ?)",
+                   (name, election_id))
+        db.commit()
+
+    rows = db.execute("SELECT id, name FROM candidates WHERE election_id = ?",
+                      (election_id,)).fetchall()
+    db.close()
+    return render_template("candidates.html", election=election, candidates=rows)

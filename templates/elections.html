@@ -7,6 +7,7 @@
         <li> 
             {{ election[1] }} ({{ election[2] }})
              <a href="/elections/{{ election[0] }}/edit">Edit</a>
+             <a href="/elections/{{ election[0] }}/candidates">Candidates</a>
              <form action="/elections/{{ election[0] }}/delete" method="post">
                 <button type="submit">Delete</button>
              </form> 

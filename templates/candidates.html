@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+
+{% block main %}
+<h1>{{ election[1] }} - Candidates</h1>
+<form action="/elections/{{ election[0] }}/candidates" method="post">
+    <input type="text" name="name" placeholder="Candidate name" required>
+    <button type="submit">Add</button>
+</form>
+<ul>
+    {% for candidate in candidates %}
+        <li>{{ candidate[1] }}</li>
+    {% endfor %}
+</ul>
+{% endblock %}

@@ -43,3 +43,7 @@
 - Prompt: Help me add edit and delete for elections.
 - Used: the edit and delete routes, edit_election.html and elections.html.
 - My own changes: I filled in the column and table names, added the code to my files and tested edit and delete.
+
+- Prompt: Help me set up the project and build it step by step.
+- Used: setup commands, explanations, and most of the code (routes, templates, database tables).
+- My own changes: I created and edited the files, wrote some parts myself (the login.html form, column types, helper function lines) and tested the pages.
