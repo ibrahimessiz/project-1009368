@@ -26,10 +26,14 @@ def register():
 
         hashed_password = generate_password_hash(password)
         db = sqlite3.connect("elections.db")
-        db.execute("INSERT INTO users (username, hash) VALUES (?, ?)",
-                   (username, hashed_password))
-        db.commit()
-        db.close()
+        try:
+           db.execute("INSERT INTO users (username, hash) VALUES (?, ?)",
+                        (username, hashed_password))
+           db.commit()
+        except sqlite3.IntegrityError:
+            return "Username already exists", 400
+        finally:
+            db.close()
 
         return redirect("/")
 
