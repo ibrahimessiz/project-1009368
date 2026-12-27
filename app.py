@@ -186,6 +186,13 @@ def vote(election_id):
                       (election_id,)).fetchall()
 
     if request.method == "POST":
+        # one vote per user in each election
+        old_vote = db.execute("SELECT id FROM ballots WHERE user_id = ? AND election_id = ?",
+                              (session["user_id"], election_id)).fetchone()
+        if old_vote is not None:
+            db.close()
+            return "You already voted", 400
+
         ranks = []
         for candidate in rows:
             rank = request.form.get(f"rank_{candidate[0]}")

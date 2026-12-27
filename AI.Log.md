@@ -61,3 +61,5 @@
 - Prompt: Help me save votes and fix errors.
 - Used: Claude explained the steps and gave most of the vote code.
 - My own changes: I wrote the missing parts of the queries (table names and election id), put the code into app.py and tested it. When I got errors, Claude helped me fix them.
+
+- I asked for help with voting; used mostly its code; I filled in some query parts, added it to app.py and tested it.
