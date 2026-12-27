@@ -47,3 +47,13 @@
 - Prompt: Help me set up the project and build it step by step.
 - Used: setup commands, explanations, and most of the code (routes, templates, database tables).
 - My own changes: I created and edited the files, wrote some parts myself (the login.html form, column types, helper function lines) and tested the pages.
+
+
+## 2026-12-28 - claude
+- Prompt: Help with completing code while typing in app.py.
+- Used: a few suggested lines; most suggestions were wrong and I did not keep them.
+- My own changes: I tried writing parts of the code myself and corrected errors with Claude's help.
+
+- Prompt: Help me build the voting page.
+- Used: the vote function, vote.html and the Vote link.
+- My own changes: I added them to my files and tested the page.
