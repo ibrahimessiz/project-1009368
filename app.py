@@ -1,15 +1,17 @@
+import secrets
 import sqlite3
 
-from flask import Flask, render_template, request, redirect
-from werkzeug.security import generate_password_hash
+from flask import Flask, render_template, request, redirect, session
+from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
+app.secret_key = secrets.token_hex(16)
 
 
 @app.route("/")
 def index():
     return "Online Election System"
-    
+
 
 @app.route("/register", methods=["GET", "POST"])
 def register():
@@ -27,9 +29,9 @@ def register():
         hashed_password = generate_password_hash(password)
         db = sqlite3.connect("elections.db")
         try:
-           db.execute("INSERT INTO users (username, hash) VALUES (?, ?)",
-                        (username, hashed_password))
-           db.commit()
+            db.execute("INSERT INTO users (username, hash) VALUES (?, ?)",
+                       (username, hashed_password))
+            db.commit()
         except sqlite3.IntegrityError:
             return "Username already exists", 400
         finally:
@@ -38,3 +40,29 @@ def register():
         return redirect("/")
 
     return render_template("register.html")
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        username = request.form["username"]
+        password = request.form["password"]
+
+        db = sqlite3.connect("elections.db")
+        user = db.execute("SELECT id, hash FROM users WHERE username = ?",
+                          (username,)).fetchone()
+        db.close()
+
+        if user is None or not check_password_hash(user[1], password):
+            return "Wrong username or password", 400
+
+        session["user_id"] = user[0]
+        return redirect("/")
+
+    return render_template("login.html")
+
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect("/")

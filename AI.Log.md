@@ -26,3 +26,7 @@
 - Prompt: Help me handle duplicate usernames.
 - Used: the try / except / finally block.
 - My own changes: I wrote the confirmation input in register.html, the password and confirmation lines and the password match check in app.py, added the code to my files, fixed the problems that were pointed out, and tested the page.
+
+- Prompt: Help me build login and logout.
+- Used: the login and logout code and the fix for the duplicated route.
+- My own changes: I wrote login.html by adapting register.html, filled in the password, user id and template lines, and tested login and logout.
