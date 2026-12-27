@@ -25,3 +25,7 @@ This app is for online ranked elections where voters rank candidates and a winne
 - Results page: shows votes in each round, eliminated candidates, and the final winner.
 
 ![Page sketches](sketch.png)
+
+## How to run
+pip install -r requirements.txt
+flask run

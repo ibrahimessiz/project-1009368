@@ -1,0 +1,10 @@
+{% extends "layout.html" %}
+
+{% block main %}
+<h1>Elections</h1>
+<ul>
+    {% for election in elections %}
+        <li>{{ election[1] }} ({{ election[2] }})</li>
+    {% endfor %}
+</ul>
+{% endblock %}

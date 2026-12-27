@@ -1,0 +1,10 @@
+{% extends "layout.html" %}
+
+{% block main %}
+<h1>New Election</h1>
+<form action="/elections/new" method="post">
+    <input type="text" name="title" placeholder="Election Title" required>
+
+    <button type="submit">Create Election</button>
+</form>
+{% endblock %}

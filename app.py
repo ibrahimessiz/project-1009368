@@ -1,13 +1,21 @@
+import os
 import secrets
 import sqlite3
 
 from flask import Flask, render_template, request, redirect, session
 from werkzeug.security import generate_password_hash, check_password_hash
 
-from helpers import get_db, is_empty, passwords_match
+from helpers import get_db, is_empty, passwords_match, login_required
 
 app = Flask(__name__)
 app.secret_key = secrets.token_hex(16)
+
+
+# Create the database on the first run
+if not os.path.exists("elections.db"):
+    db = get_db()
+    db.executescript(open("schema.sql").read())
+    db.close()
 
 
 @app.route("/")
@@ -68,3 +76,32 @@ def login():
 def logout():
     session.clear()
     return redirect("/")
+
+
+
+
+@app.route("/elections/new", methods=["GET", "POST"])
+@login_required
+def new_election():
+    if request.method == "POST":
+        title = request.form["title"]
+
+        if is_empty(title):
+            return "Missing election title", 400
+
+        db = get_db()
+        db.execute("INSERT INTO elections (title, user_id) VALUES (?, ?)",
+                   (title, session["user_id"]))
+        db.commit()
+        db.close()
+        return redirect("/elections")
+
+    return render_template("new_election.html")
+
+
+@app.route("/elections")
+def elections():
+    db = get_db()
+    rows = db.execute("SELECT id, title, status FROM elections").fetchall()
+    db.close()
+    return render_template("elections.html", elections=rows)

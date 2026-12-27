@@ -34,3 +34,7 @@
 - My own work: I completed the get_db, is_empty, and passwords_match functions, updated the app.py file, and tested the login/logout processes.
 - Request: Help me create the helpers.py file.
 - Codes used in the answer: login_required, function skeletons, and help in the app.py code.
+
+- Prompt: Help me create and list elections, fix errors and add run instructions.
+- Used: the database creation code, the two election routes, elections.html, the fixes and the README run section.
+- My own changes: I added the code to my files and tested the pages.
