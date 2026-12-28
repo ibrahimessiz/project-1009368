@@ -5,7 +5,7 @@ import sqlite3
 from flask import Flask, render_template, request, redirect, session
 from werkzeug.security import generate_password_hash, check_password_hash
 
-from helpers import get_db, is_empty, passwords_match, login_required, run_off
+from helpers import get_db, is_empty, passwords_match, login_required, run_off, selection_sort
 
 app = Flask(__name__)
 app.secret_key = secrets.token_hex(16)
@@ -239,4 +239,15 @@ def results(election_id):
 
     candidate_ids = [candidate[0] for candidate in rows]
     rounds = run_off(ballots, candidate_ids)
-    return str(rounds)
+    names = {candidate[0]: candidate[1] for candidate in rows}
+    table = []
+    for counts in rounds:
+        result = [(names[number], total) for number, total in counts.items()]
+        table.append(selection_sort(result))
+
+    winner = "No winner"
+    last = table[-1]
+    if last and last[0][1] > len(ballots) / 2:
+        winner = last[0][0]
+
+    return render_template("results.html", election=election, rounds=table, winner=winner)

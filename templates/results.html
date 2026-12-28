@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+
+{% block main %}
+<h1>{{ election[1] }} - Results</h1>
+{% for round in rounds %}
+    <h2>Round {{ loop.index }}</h2>
+    <ul>
+        {% for row in round %}
+            <li>{{ row[0] }}: {{ row[1] }}</li>
+        {% endfor %}
+    </ul>
+{% endfor %}
+<p>Winner: {{ winner }}</p>
+{% endblock %}
