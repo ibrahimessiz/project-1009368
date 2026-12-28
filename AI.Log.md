@@ -75,3 +75,6 @@
 - 2026-12-28, Claude: gave me the results route including the grouping; I filled in the three missing values and tested it.
 
 - 2026-12-28, Claude: gave me most of the results page code and results.html; I tried writing some parts of it myself, filled in the missing values, added it to my files and tested it.
+
+- 2026-12-28, Claude: gave me most of the code in the files. While working, I also tried writing my own version of some parts by looking at Claude's code.
+- 2026-12-28, Claude: gave me the stats route, the SQL query, stats.html and the menu link; I filled in the JOIN table and GROUP BY column and tested it.

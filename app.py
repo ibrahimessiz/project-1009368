@@ -251,3 +251,17 @@ def results(election_id):
         winner = last[0][0]
 
     return render_template("results.html", election=election, rounds=table, winner=winner)
+
+
+@app.route("/stats")
+@login_required
+def stats():
+    db = get_db()
+    rows = db.execute("""
+        SELECT elections.title, COUNT(DISTINCT ballots.user_id)
+        FROM elections
+        LEFT JOIN ballots ON ballots.election_id = elections.id
+        GROUP BY elections.id
+    """).fetchall()
+    db.close()
+    return render_template("stats.html", rows=rows) 

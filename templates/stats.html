@@ -1,0 +1,10 @@
+{% extends "layout.html" %}
+
+{% block main %}
+<h1>Statistics</h1>
+<ul>
+    {% for row in rows %}
+        <li>{{ row[0] }}: {{ row[1] }} voters</li>
+    {% endfor %}
+</ul>
+{% endblock %}
