@@ -63,3 +63,5 @@
 - My own changes: I wrote the missing parts of the queries (table names and election id), put the code into app.py and tested it. When I got errors, Claude helped me fix them.
 
 - I asked for help with voting; used mostly its code; I filled in some query parts, added it to app.py and tested it.
+
+- 2026-12-28, Claude: gave an example and step-by-step hints for selection sort; I wrote selection_sort in helpers.py and tested it.

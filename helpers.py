@@ -24,3 +24,13 @@ def is_empty(text):
 
 def passwords_match(password, confirmation):
     return password == confirmation
+
+
+def selection_sort(rows):
+    for i in range(len(rows)):
+        best_index = i
+        for j in range(i + 1, len(rows)):
+            if rows[j][1] > rows[best_index][1]:
+                best_index = j
+        rows[i], rows[best_index] = rows[best_index], rows[i]
+    return rows
