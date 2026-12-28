@@ -5,7 +5,7 @@ import sqlite3
 from flask import Flask, render_template, request, redirect, session
 from werkzeug.security import generate_password_hash, check_password_hash
 
-from helpers import get_db, is_empty, passwords_match, login_required
+from helpers import get_db, is_empty, passwords_match, login_required, run_off
 
 app = Flask(__name__)
 app.secret_key = secrets.token_hex(16)
@@ -227,5 +227,16 @@ def results(election_id):
 
     votes = db.execute("SELECT user_id, candidate_id FROM ballots WHERE election_id = ? ORDER BY user_id, preference",
                        (election_id,)).fetchall()
+    rows = db.execute("SELECT id, name FROM candidates WHERE election_id = ?",
+                      (election_id,)).fetchall()
     db.close()
-    return str(votes)
+
+    # one ranked list per voter
+    grouped = {}
+    for user_id, candidate_id in votes:
+        grouped.setdefault(user_id, []).append(candidate_id)
+    ballots = list(grouped.values())
+
+    candidate_ids = [candidate[0] for candidate in rows]
+    rounds = run_off(ballots, candidate_ids)
+    return str(rounds)
