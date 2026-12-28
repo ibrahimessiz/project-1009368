@@ -34,3 +34,13 @@ def selection_sort(rows):
                 best_index = j
         rows[i], rows[best_index] = rows[best_index], rows[i]
     return rows
+
+
+def count_votes(ballots, remaining):
+    counts = {candidate: 0 for candidate in remaining}
+    for ballot in ballots:
+        for candidate in ballot:
+            if candidate in remaining:
+                counts[candidate] += 1
+                break
+    return counts
