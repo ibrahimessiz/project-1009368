@@ -213,3 +213,19 @@ def vote(election_id):
 
     db.close()
     return render_template("vote.html", election=election, candidates=rows)
+
+
+@app.route("/elections/<int:election_id>/results")
+@login_required
+def results(election_id):
+    db = get_db()
+    election = db.execute("SELECT id, title FROM elections WHERE id = ?",
+                          (election_id,)).fetchone()
+    if election is None:
+        db.close()
+        return "Election not found", 404
+
+    votes = db.execute("SELECT user_id, candidate_id FROM ballots WHERE election_id = ? ORDER BY user_id, preference",
+                       (election_id,)).fetchall()
+    db.close()
+    return str(votes)
