@@ -67,3 +67,5 @@
 - 2026-12-28, Claude: gave an example and step-by-step hints for selection sort; I wrote selection_sort in helpers.py and tested it.
 
 - 2026-12-28, Claude and VS Code suggestions: Claude described the steps of count_votes; code suggestions in VS Code helped me write it; I fixed the indentation and tested it.
+
+- 2026-12-28, Claude and VS Code suggestions: Claude described the steps of run_off; most of the loop came from code suggestions; I fixed the indentation and the return line and tested it.

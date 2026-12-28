@@ -44,3 +44,22 @@ def count_votes(ballots, remaining):
                 counts[candidate] += 1
                 break
     return counts
+
+
+def run_off(ballots, candidates):
+    remaining = list(candidates)
+    rounds = []
+    while True:
+        counts = count_votes(ballots, remaining)
+        rounds.append(counts)
+        total_votes = sum(counts.values())
+        if total_votes == 0:
+            break
+        max_votes = max(counts.values())
+        if max_votes > total_votes / 2:
+            break
+        min_votes = min(counts.values())
+        remaining = [candidate for candidate in remaining if counts[candidate] > min_votes]
+        if len(remaining) == 0:
+            break
+    return rounds
