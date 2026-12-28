@@ -78,3 +78,5 @@
 
 - 2026-12-28, Claude: gave me most of the code in the files. While working, I also tried writing my own version of some parts by looking at Claude's code.
 - 2026-12-28, Claude: gave me the stats route, the SQL query, stats.html and the menu link; I filled in the JOIN table and GROUP BY column and tested it.
+
+- 2026-12-28, Claude: He gave me an example in JavaScript code for the sorting control in the vote.html file and helped me step by step; I added it and tested it.

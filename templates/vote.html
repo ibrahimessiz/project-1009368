@@ -15,4 +15,16 @@
     {% endfor %}
     <button type="submit">Submit</button>
 </form>
+<script>
+    document.querySelector("form").addEventListener("submit", function (event) {
+            const ranks = [];
+                for (const box of document.querySelectorAll("select")) {
+            ranks.push(box.value);
+        }
+                if (new Set(ranks).size !== ranks.length) {
+            event.preventDefault();
+            alert("Each rank must be different");
+        }
+    });
+</script>
 {% endblock %}
