@@ -86,3 +86,5 @@
 
 - 2026-12-29, Claude and code suggestions: Claude explained what the menu and mobile layout needed, showed a pattern and checked my code; I wrote my own version with help from code suggestions, added it to styles.css and tested it.
 - 2026-12-29, Claude: told me how to make the home page; I added index.html and changed the index route, and tested it.
+
+- 2026-12-29, Claude: showed me how to use error.html and gave the lines for the error returns; I wrote error.html, changed the lines in app.py, adjusted two messages and tested it.

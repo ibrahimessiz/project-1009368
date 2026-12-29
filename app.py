@@ -31,10 +31,10 @@ def register():
         confirmation = request.form["confirmation"]
 
         if is_empty(username) or is_empty(password):
-            return "Missing username or password", 400
+            return render_template("error.html", error="Missing username or password"), 400
 
         if not passwords_match(password, confirmation):
-            return "Passwords do not match", 400
+            return render_template("error.html", error="Passwords do not match"), 400
 
         hashed_password = generate_password_hash(password)
         db = get_db()
@@ -43,7 +43,7 @@ def register():
                        (username, hashed_password))
             db.commit()
         except sqlite3.IntegrityError:
-            return "Username already exists", 400
+            return render_template("error.html", error="Username already exists"), 400
         finally:
             db.close()
 
@@ -64,7 +64,7 @@ def login():
         db.close()
 
         if user is None or not check_password_hash(user[1], password):
-            return "Wrong username or password", 400
+            return render_template("error.html", error="Wrong username or password"), 400
 
         session["user_id"] = user[0]
         return redirect("/")
@@ -85,7 +85,7 @@ def new_election():
         title = request.form["title"]
 
         if is_empty(title):
-            return "Missing election title", 400
+            return render_template("error.html", error="Missing election title"), 400
 
         db = get_db()
         db.execute("INSERT INTO elections (title, user_id) VALUES (?, ?)",
@@ -113,13 +113,13 @@ def edit_election(election_id):
                           (election_id, session["user_id"])).fetchone()
     if election is None:
         db.close()
-        return "Election not found", 404
+        return render_template("error.html", error="Election not found"), 404
 
     if request.method == "POST":
         title = request.form["title"]
         if is_empty(title):
             db.close()
-            return "Missing election title", 400
+            return render_template("error.html", error="Missing election title"), 400
         db.execute("UPDATE elections SET title = ? WHERE id = ?", (title, election_id))
         db.commit()
         db.close()
@@ -137,7 +137,7 @@ def delete_election(election_id):
                           (election_id, session["user_id"])).fetchone()
     if election is None:
         db.close()
-        return "Election not found", 404
+        return render_template("error.html", error="Election not found"), 404
 
     db.execute("DELETE FROM ballots WHERE election_id = ?", (election_id,))
     db.execute("DELETE FROM candidates WHERE election_id = ?", (election_id,))
@@ -155,13 +155,13 @@ def candidates(election_id):
                           (election_id, session["user_id"])).fetchone()
     if election is None:
         db.close()
-        return "Election not found", 404
+        return render_template("error.html", error="Election not found"), 404
 
     if request.method == "POST":
         name = request.form["name"]
         if is_empty(name):
             db.close()
-            return "Missing candidate name", 400
+            return render_template("error.html", error="Missing candidate name"), 400
         db.execute("INSERT INTO candidates (name, election_id) VALUES (?, ?)",
                    (name, election_id))
         db.commit()
@@ -180,7 +180,7 @@ def vote(election_id):
                           (election_id,)).fetchone()
     if election is None:
         db.close()
-        return "Election not found", 404
+        return render_template("error.html", error="Election not found"), 404
 
     rows = db.execute("SELECT id, name FROM candidates WHERE election_id = ?",
                       (election_id,)).fetchall()
@@ -191,7 +191,7 @@ def vote(election_id):
                               (session["user_id"], election_id)).fetchone()
         if old_vote is not None:
             db.close()
-            return "You already voted", 400
+            return render_template("error.html", error="You have already voted"), 400
 
         ranks = []
         for candidate in rows:
@@ -201,7 +201,7 @@ def vote(election_id):
         # every candidate needs a different rank
         if len(set(ranks)) != len(ranks):
             db.close()
-            return "Each rank must be different", 400
+            return render_template("error.html", error="Each candidate must be assigned a unique rank"), 400
 
         for candidate in rows:
             rank = request.form.get(f"rank_{candidate[0]}")
@@ -223,7 +223,7 @@ def results(election_id):
                           (election_id,)).fetchone()
     if election is None:
         db.close()
-        return "Election not found", 404
+        return render_template("error.html", error="Election not found"), 404
 
     votes = db.execute("SELECT user_id, candidate_id FROM ballots WHERE election_id = ? ORDER BY user_id, preference",
                        (election_id,)).fetchall()
