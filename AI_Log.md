@@ -85,3 +85,4 @@
 - Claude: Tell me the first styles.css rule and layout.They helped me with the link line in HTML, fixed my errors, and provided some code snippets; I added them and tested them.
 
 - 2026-12-29, Claude and code suggestions: Claude explained what the menu and mobile layout needed, showed a pattern and checked my code; I wrote my own version with help from code suggestions, added it to styles.css and tested it.
+- 2026-12-29, Claude: told me how to make the home page; I added index.html and changed the index route, and tested it.

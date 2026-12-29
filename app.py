@@ -20,7 +20,7 @@ if not os.path.exists("elections.db"):
 
 @app.route("/")
 def index():
-    return "Online Election System"
+    return render_template("index.html")
 
 
 @app.route("/register", methods=["GET", "POST"])
