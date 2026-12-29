@@ -80,3 +80,6 @@
 - 2026-12-28, Claude: gave me the stats route, the SQL query, stats.html and the menu link; I filled in the JOIN table and GROUP BY column and tested it.
 
 - 2026-12-28, Claude: He gave me an example in JavaScript code for the sorting control in the vote.html file and helped me step by step; I added it and tested it.
+
+## 29.12.2026 - claude
+- Claude: Tell me the first styles.css rule and layout.They helped me with the link line in HTML, fixed my errors, and provided some code snippets; I added them and tested them.
