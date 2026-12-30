@@ -88,3 +88,6 @@
 - 2026-12-29, Claude: told me how to make the home page; I added index.html and changed the index route, and tested it.
 
 - 2026-12-29, Claude: showed me how to use error.html and gave the lines for the error returns; I wrote error.html, changed the lines in app.py, adjusted two messages and tested it.
+
+## 30,12,2026 - claude
+- Claude: checked my README sections and told me what was wrong; the Files and Design decisions text was drafted with AI help and corrected with that feedback.
