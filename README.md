@@ -53,4 +53,4 @@ flask run
 - selection_sort orders candidates from most to fewest votes in each round on the results page.
 
 ## Demo video
-VIDEO_LINK
+https://youtu.be/32LmKjOXzeg

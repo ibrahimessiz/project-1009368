@@ -91,3 +91,5 @@
 
 ## 30,12,2026 - claude
 - Claude: checked my README sections and told me what was wrong; the Files and Design decisions text was drafted with AI help and corrected with that feedback.
+
+- 2026-12-30, Claude: gave me the steps to record and upload the demo video; I recorded and uploaded it myself.
